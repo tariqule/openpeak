@@ -70,3 +70,7 @@ cargo build -p openpeak && cd apps/desktop && pnpm build && node e2e/run.mjs   #
 - [How good the local models are](docs/intelligence-evaluation.md)
 - [Design decisions](docs/adr)
 - [What we reuse and why](docs/dependency-evaluation.md)
+
+## License
+
+[Apache-2.0](LICENSE)

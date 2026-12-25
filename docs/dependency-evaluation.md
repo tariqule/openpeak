@@ -39,7 +39,7 @@
 
 ## Rules for accepting a dependency
 
-1. The license is compatible with the proposed Apache-2.0 core. Read the license file itself; GitHub's label can miss added terms.
+1. The license is compatible with the Apache-2.0 core. Read the license file itself; GitHub's label can miss added terms.
 2. It is actively maintained, and its version is pinned in a lockfile.
 3. It adds no second runtime (Python, Node, JVM) to the always-on daemon.
 4. Its memory and binary-size cost is measured before it moves to Selected.
