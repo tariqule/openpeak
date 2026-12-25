@@ -4,7 +4,7 @@ use std::{
     io::Write,
     os::unix::fs::{DirBuilderExt, OpenOptionsExt},
     path::{Path, PathBuf},
-    sync::Once,
+    sync::{Mutex, Once},
 };
 
 use chacha20poly1305::{
@@ -236,6 +236,9 @@ fn open_db(path: &Path, key: &Key) -> Result<Connection> {
 }
 
 fn migrate(db: &mut Connection, dir: &Path, key: &Key, migrations: &[&str]) -> Result<()> {
+    // A second unlock during a long upgrade waits, then finds nothing left to do.
+    static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
+    let _guard = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
     let have = db.query_row("PRAGMA user_version", [], |r| r.get::<_, u32>(0))? as usize;
     if have > migrations.len() {
         return err(
@@ -508,6 +511,32 @@ mod tests {
             Vault::open(home2, &id, Some(PASS)).err().unwrap().code,
             Code::UnsupportedCapability
         );
+    }
+
+    #[test]
+    fn unlocking_twice_during_an_upgrade_upgrades_once() {
+        let home = tempfile::tempdir().unwrap();
+        let v = Vault::create(home.path(), "W", Some(PASS)).unwrap();
+        v.db.execute("INSERT INTO setting VALUES ('big', hex(randomblob(4000000)))", [])
+            .unwrap();
+        let next = [MIGRATIONS[0], MIGRATIONS[1], "CREATE TABLE extra(x);"];
+        let mut open: Vec<_> = (0..3).map(|_| v.connect().unwrap()).collect();
+        std::thread::scope(|s| {
+            let all: Vec<_> = open
+                .iter_mut()
+                .map(|db| s.spawn(|| migrate(db, &v.dir, &v.key, &next)))
+                .collect();
+            for t in all {
+                t.join().unwrap().unwrap();
+            }
+        });
+        let copy = open_db(&v.dir.join("before-v3.db"), &v.key).unwrap();
+        assert_eq!(
+            copy.query_row("SELECT count(*) FROM setting WHERE key = 'big'", [], |r| r.get::<_, i64>(0))
+                .unwrap(),
+            1
+        );
+        assert!(copy.prepare("SELECT x FROM extra").is_err());
     }
 
     #[test]

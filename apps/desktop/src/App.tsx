@@ -141,12 +141,19 @@ function Unlock({ status, done }: { status: Status; done: () => void }) {
   const [usePass, setUsePass] = useState(false);
   const [error, setError] = useState<ApiError>();
   const [busy, setBusy] = useState(false);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!busy) return setSlow(false);
+    const t = setTimeout(() => setSlow(true), 1500);
+    return () => clearTimeout(t);
+  }, [busy]);
   const needsPass = creating ? usePass : status.workspaces.find((w) => w.id === id)?.protection === 'passphrase';
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const passphrase = needsPass ? String(f.get('passphrase')) : null;
     setBusy(true);
+    setError(undefined);
     try {
       await (creating ? call('workspace.create', { name: String(f.get('name')), passphrase }) : call('workspace.unlock', { id, passphrase }));
       done();
@@ -204,8 +211,11 @@ function Unlock({ status, done }: { status: Status; done: () => void }) {
           </p>
         )}
         <button className="primary" disabled={busy}>
-          {creating ? 'Create workspace' : 'Unlock'}
+          {creating ? 'Create workspace' : busy ? 'Unlocking…' : 'Unlock'}
         </button>
+        <p className="hint" role="status">
+          {slow && !creating && 'Still working. After an update, OpenPeak first makes a safety copy of your workspace. A large one can take a few minutes, so keep the app open.'}
+        </p>
         {status.workspaces.length > 0 && (
           <button type="button" className="quiet" onClick={() => setCreating(!creating)}>
             {creating ? 'Open an existing workspace' : 'Create another workspace'}

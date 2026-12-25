@@ -459,6 +459,8 @@ fn local_model_adds_meaning_and_its_absence_breaks_nothing() {
         "inference.set",
         json!({"config": {"url": url, "embed_model": "fake", "chat_model": null}}),
     );
+    // The computer running this may be on battery.
+    t.call("intelligence.set", json!({"on_battery": true}));
     t.import();
     let r = t.call("search", json!({"query": "billing problem"}));
     assert_eq!(
@@ -742,6 +744,8 @@ fn models_are_never_fetched_unasked_and_workspaces_stay_apart() {
         "inference.set",
         json!({"config": {"url": f.url, "embed_model": "fake", "chat_model": null}}),
     );
+    // The computer running this may be on battery.
+    t.call("intelligence.set", json!({"on_battery": true}));
     t.import();
     let id = t.find("checkout")[0]["id"].clone();
     let near = t.call("conversation.similar", json!({"id": id}));
