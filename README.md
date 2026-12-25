@@ -20,7 +20,7 @@ pnpm install
 pnpm tauri build
 ```
 
-The app is written to `target/release/bundle/macos/OpenPeak.app`. It is not signed yet.
+The installer is written to `target/release/bundle/dmg`. Open it and drag OpenPeak to Applications. It is not signed yet.
 
 To use only the command line:
 
