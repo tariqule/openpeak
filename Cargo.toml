@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/desktop/src-tauri"]
+default-members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace.dependencies]
+openpeak-daemon = { path = "crates/openpeak-daemon" }
+openpeak-core = { path = "crates/openpeak-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[workspace.lints.clippy]
+all = "deny"
+
+# Key derivation is deliberately slow; without this, debug tests take seconds each.
+[profile.dev.package."*"]
+opt-level = 2

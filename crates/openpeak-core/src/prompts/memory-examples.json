@@ -1,0 +1,51 @@
+[
+ {
+  "conversation": "[0] user: photo uploads time out on staging\n\n[1] assistant: This may be the proxy limit. I'll raise it and retry.\n\n[2] assistant: Raising the proxy limit to 50 MB did not help: uploads still stop at 30 seconds. The cause is the load balancer's 30 second idle timeout. I set it to 120 seconds and the upload works.\n\n[3] user: good. always put infra changes in terraform, not the console\n\n[4] assistant: Moved the change into `lb.tf`. I ran `terraform plan`: no changes. The production balancer still has the old value.\n\n[5] user: should we also compress images on the client?\n\n[6] assistant: That would help on slow phones, or the server can resize them. Shall I add it on the client?\n\n[7] user: no, phones are weak. go with resizing on the server. and make the upload button blue",
+  "reply": {
+   "notes": [
+    {
+     "message": 2,
+     "quote": "Raising the proxy limit to 50 MB did not help: uploads still stop at 30 seconds.",
+     "type": "failed_attempt",
+     "note": "Raising the proxy limit to 50 MB does not fix photo upload timeouts."
+    },
+    {
+     "message": 2,
+     "quote": "The cause is the load balancer's 30 second idle timeout.",
+     "type": "solution",
+     "note": "Photo uploads timed out because of the load balancer's 30 second idle timeout; 120 seconds fixed it."
+    },
+    {
+     "message": 3,
+     "quote": "always put infra changes in terraform, not the console",
+     "type": "convention",
+     "note": "Infrastructure changes go in Terraform, never the console."
+    },
+    {
+     "message": 4,
+     "quote": "I ran `terraform plan`: no changes.",
+     "type": "test_result",
+     "note": "terraform plan reported no changes after the load balancer change."
+    },
+    {
+     "message": 4,
+     "quote": "The production balancer still has the old value.",
+     "type": "open_task",
+     "note": "The production load balancer still needs the 120 second timeout."
+    },
+    {
+     "message": 7,
+     "quote": "go with resizing on the server",
+     "type": "decision",
+     "note": "Uploaded images are resized on the server, not on the client."
+    }
+   ]
+  }
+ },
+ {
+  "conversation": "[0] user: what is this error? \"TypeError: x is undefined\"\n\n[1] assistant: A variable was used before it got a value. You could add a check.\n\n[2] user: thx, fix the typo in the title too\n\n[3] assistant: Done.",
+  "reply": {
+   "notes": []
+  }
+ }
+]
