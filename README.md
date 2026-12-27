@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/tariqule/openpeak-app/releases/download/v0.1.0/OpenPeak_0.1.0_aarch64.dmg"><b>Download for Mac (Apple silicon)</b></a> &nbsp;&nbsp;
   <a href="#install">Install</a> &nbsp;&nbsp;
   <a href="#let-your-agent-search-its-own-past">Use it from your agent</a> &nbsp;&nbsp;
   <a href="docs/status.md">Status</a>
@@ -80,11 +81,15 @@ A local model can suggest decisions, fixes and conventions from past chats. Each
 
 ## Install
 
-You need a Mac with Apple silicon and macOS 13 or later.
+**[Download OpenPeak 0.1.0 for Mac (.dmg)](https://github.com/tariqule/openpeak-app/releases/download/v0.1.0/OpenPeak_0.1.0_aarch64.dmg)** · Apple silicon (M1 or newer) · macOS 13 or later
 
-[Build OpenPeak from source](#build-it) and drag the app to Applications. This repository currently distributes source code only.
+1. Open the downloaded DMG and drag OpenPeak into Applications.
+2. Eject the disk image and open OpenPeak from Applications.
+3. Create a workspace and choose which histories to import.
 
-Open OpenPeak, create a workspace and choose which histories to import.
+This early build is ad hoc signed and has not been notarized by Apple. If macOS cannot verify the developer, check the [release checksum](https://github.com/tariqule/openpeak-app/releases/tag/v0.1.0) and read [Apple’s guidance](https://support.apple.com/en-us/102445). If you trust the app, choose **System Settings → Privacy & Security → Open Anyway** after trying to launch it.
+
+You can also [build from source](#build-it).
 
 ## Let your agent search its own past
 
