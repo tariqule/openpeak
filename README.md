@@ -1,13 +1,12 @@
 <img src="docs/images/banner.png" alt="OpenPeak. Find the AI chat where you already solved it. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI and OpenCode." width="100%">
 
 <p align="center">
-  <a href="https://github.com/tariqule/openpeak/actions/workflows/ci.yml"><img src="https://github.com/tariqule/openpeak/actions/workflows/ci.yml/badge.svg" alt="Test status"></a>
+  <a href="https://github.com/tariqule/openpeak-app/actions/workflows/ci.yml"><img src="https://github.com/tariqule/openpeak-app/actions/workflows/ci.yml/badge.svg" alt="Test status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-b3315f" alt="License: Apache-2.0"></a>
   <img src="https://img.shields.io/badge/macOS_13%2B-Apple_silicon-1d282f" alt="macOS 13 or later on Apple silicon">
 </p>
 
 <p align="center">
-  <a href="https://github.com/tariqule/openpeak/releases/latest"><b>Download for Mac</b></a> &nbsp;&nbsp;
   <a href="#install">Install</a> &nbsp;&nbsp;
   <a href="#let-your-agent-search-its-own-past">Use it from your agent</a> &nbsp;&nbsp;
   <a href="docs/status.md">Status</a>
@@ -83,16 +82,9 @@ A local model can suggest decisions, fixes and conventions from past chats. Each
 
 You need a Mac with Apple silicon and macOS 13 or later.
 
-1. Download the `.dmg` from the [latest release](https://github.com/tariqule/openpeak/releases/latest), open it, and drag OpenPeak to Applications.
-2. OpenPeak is not signed with an Apple developer certificate yet, so macOS will say it is damaged or cannot be checked. If you trust this download, run this once in Terminal. It removes the download mark from OpenPeak only:
+[Build OpenPeak from source](#build-it) and drag the app to Applications. This repository currently distributes source code only.
 
-   ```sh
-   xattr -dr com.apple.quarantine /Applications/OpenPeak.app
-   ```
-
-3. Open OpenPeak, create a workspace and choose which histories to import.
-
-You would rather not run that? [Build it yourself](#build-it).
+Open OpenPeak, create a workspace and choose which histories to import.
 
 ## Let your agent search its own past
 
@@ -127,9 +119,9 @@ openpeak memory                                       # what it found
 You need Rust (rustup picks the right version), Node 20 or later, pnpm 9 and the Xcode Command Line Tools.
 
 ```sh
-git clone https://github.com/tariqule/openpeak.git
-cd openpeak/apps/desktop
-pnpm install
+git clone https://github.com/tariqule/openpeak-app.git
+cd openpeak-app/apps/desktop
+pnpm install --frozen-lockfile
 pnpm tauri build
 ```
 
@@ -165,7 +157,7 @@ cargo build -p openpeak && cd apps/desktop && pnpm build && node e2e/run.mjs   #
 
 OpenPeak is early, and real histories are the best test. The most useful things you can do:
 
-- [Open an issue](https://github.com/tariqule/openpeak/issues) if a tool's history does not import. Describe the format, but please do not paste private chats.
+- [Open an issue](https://github.com/tariqule/openpeak-app/issues) if a tool's history does not import. Describe the format, but please do not paste private chats.
 - Try **Resume** with Cursor, Copilot, Gemini CLI or OpenCode and say whether it worked.
 - Pick something from [what is not built yet](docs/status.md#not-built).
 
